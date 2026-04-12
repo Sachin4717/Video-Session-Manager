@@ -1,101 +1,61 @@
-# Video Session Manager
+# 📹 Video Session Manager
 
-## Project Overview
-Video Session Manager is a web-based system designed to create, manage, and monitor video sessions in a structured and secure manner. The system handles the complete lifecycle of a video session, including session creation, user participation, access control, and session termination.
-
-This project is suitable for online education platforms, virtual meetings, training programs, and interview management systems.
-
----
-
-## Key Features
-- Secure video session creation and management
-- User authentication and controlled session access
-- Real-time session tracking
-- Session start and end management
-- Scalable architecture for multiple concurrent sessions
-- Reduced manual coordination and improved session reliability
+## 🧠 Overview
+Video Session Manager is a Spring Boot-based web application that allows users to create, store, and manage video session details.  
+Instead of handling real-time video streaming, this system manages sessions by storing external video links (such as Google Meet or Zoom links).
 
 ---
 
-## Technology Stack
-- Programming Language: Python
-- Framework: Django
-- Frontend: HTML, CSS, Bootstrap
-- Database: SQLite / MySQL
-- Tools: Git, Visual Studio Code
+## 🚀 Features
+- Create video sessions with:
+  - Session Name
+  - Session URL (external video link)
+  - Description
+- Automatically assigns:
+  - Start Time
+  - Status (ACTIVE)
+  - Participant Count (initially 0)
+- View and manage all sessions
+- Search sessions by:
+  - Name
+  - Time range
+- RESTful APIs for session management
+- Simple frontend for interaction
 
 ---
 
-## System Workflow
-1. Admin or host creates a video session
-2. Users join the session using authorized credentials or links
-3. System validates access and tracks active participants
-4. Session remains active for the defined duration
-5. Session is terminated automatically or by the host
+## 🏗️ Tech Stack
+- Backend: Spring Boot (Java)
+- Database: H2 (In-memory)
+- ORM: Spring Data JPA
+- Frontend: HTML, CSS, JavaScript
 
 ---
 
-## Project Structure
-VideoSessionManager/
-│── manage.py
-│── requirements.txt
-│── README.md
-│
-├── videosessionmanager/
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-│
-├── core/
-│   ├── models.py
-│   ├── views.py
-│   ├── session_logic.py
-│   └── urls.py
-│
-└── templates/
-    └── dashboard.html
+## 🔄 How It Works
+1. User enters session details in the UI
+2. Frontend sends request to backend API
+3. Backend:
+   - Creates a session object
+   - Sets default values (status, time, participants)
+4. Session is stored in the database
+5. Users can retrieve and use the stored session link to join meetings
 
 ---
 
-## How to Run the Project
-1. Clone the repository
-   git clone https://github.com/your-username/Video-Session-Manager.git
-
-2. Navigate to the project directory
-   cd Video-Session-Manager
-
-3. Install dependencies
-   pip install -r requirements.txt
-
-4. Apply migrations
-   python manage.py migrate
-
-5. Start the development server
-   python manage.py runserver
+## ⚠️ Important Note
+This project does NOT implement real-time video streaming.  
+It only manages and organizes video session data using external links.
 
 ---
 
-## Use Cases
-- Online classes and virtual learning platforms
-- Corporate meetings and training sessions
-- Remote interviews and assessments
-- Webinar and conference session management
+## 🔮 Future Improvements
+- Add authentication (JWT-based login system)
+- Real-time participant tracking
+- Notifications and reminders
+- Integration with WebRTC for live video streaming
 
 ---
 
-## Future Enhancements
-- Integration with real-time video conferencing APIs
-- Session recording and playback functionality
-- Role-based permissions for hosts and participants
-- Analytics and session reports
-- Cloud deployment support
-
----
-
-## Author
+## 👨‍💻 Author
 Sachin Kumar
-
----
-
-## License
-This project is intended for academic and learning purposes.
